@@ -4,6 +4,15 @@ import { join } from 'node:path'
 import { expect, test } from 'vitest'
 import { renderMarkdown, syncReview } from './review-sync.js'
 
+test('publishes a standalone research deck without a mockup', () => {
+  const root = mkdtempSync(join(tmpdir(), 'deck-review-')); const ws = join(root, 'ws'); const reviews = join(root, 'reviews')
+  mkdirSync(join(ws, 'research'), { recursive: true })
+  writeFileSync(join(ws, 'research', 'index.html'), '<h1>Benchmark</h1>')
+  expect(syncReview(ws, reviews, 'p')).toEqual(['research/'])
+  expect(readFileSync(join(reviews, 'p', 'research', 'index.html'), 'utf8')).toContain('Benchmark')
+  expect(readFileSync(join(reviews, 'p', 'index.html'), 'utf8')).toContain('Riset &amp; Benchmark')
+})
+
 test('renders markdown safely', () => {
   const html = renderMarkdown('# Judul\n- **a** `b`\n\n| x | y |\n|---|---|\n| 1 | 2 |\n<script>alert(1)</script>')
   expect(html).toContain('<h1>Judul</h1>')
