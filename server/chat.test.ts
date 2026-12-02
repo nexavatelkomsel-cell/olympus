@@ -149,6 +149,9 @@ test('injects board preservation, PM ownership and approval rules', () => {
   expect(chatPolicy('hephaestus')).toContain('/opt/ruang/vps/config')
   expect(chatPolicy('perseus')).toContain('olympus.mopd.io/review/<board slug>')
   expect(chatPolicy('perseus')).toContain('original .md download')
+  expect(chatPolicy('perseus')).toContain('no markdown bold')
+  expect(groupPolicy('laufey', 'toko', '/w/toko', [])).toContain('https://olympus.mopd.io/review/toko/')
+  expect(groupPolicy('laufey', 'toko', '/w/toko', [])).toContain('"Hasil verifikasi:"')
 })
 
 test('rotates a long DM session and carries recent bubbles into the fresh one', async () => {
