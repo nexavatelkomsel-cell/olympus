@@ -146,6 +146,7 @@ test('injects board preservation, PM ownership and approval rules', () => {
   expect(groupPolicy('laufey', 'toko', '/w/toko', [])).toContain('finished, polished themed website')
   expect(groupPolicy('laufey', 'toko', '/w/toko', [])).toContain('Skip Kanban cards and PROJECT.md')
   expect(groupPolicy('laufey', 'toko', '/w/toko', [])).toContain('4:5 (1080x1350)')
+  expect(groupPolicy('laufey', 'toko', '/w/toko', [])).toContain('telkomsel-web-design')
   expect(groupPolicy('perseus', 'toko', '/w/toko', [])).toContain('must not ask for approval while benchmark')
   expect(groupPolicy('athena', 'toko', '/w/toko', [])).toContain('--initial-status running')
   expect(groupPolicy('athena', 'toko', '/w/toko', [])).toContain('no fixed line limit')

@@ -1,0 +1,5 @@
+# Graphic elements and visual identity
+## Source-derived (pp. 27–49)
+Three icon styles: large gradient Batik, large flat Batik, small flat icons. Photography: lively, enthusiastic, exciting; dynamic natural gestures and vibrant product-shot backgrounds. Portal: full, mid and large crop, red or white gradient; can frame photography or act as its background. Guideline illustrates 15/55/30 distribution across communications, not percentage of individual page area. Full portal sparingly. 3D portal uses light beams rather than extreme close cropping.
+## Web adaptation
+Use assets/portal.svg as an illustrative vector, not official artwork; gradient definitions in styles.css. Place hero imagery on the portal crop or beside it; preserve text contrast and mobile content order. Prefer simple line icons for UI, avoid decoration on every card. For a generic brand replace logo and verify rights to any official assets or font. Use static graphics by default; motion optional with reduced-motion preference. Use meaningful alt text for content images and empty alt for decorative imagery.

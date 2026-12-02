@@ -1,0 +1,5 @@
+# Design foundation
+## Source-derived (pp. 8–15)
+Primary red #FF0025, white #FFFFFF. Secondary dark red #B90024, yellow #FDA22B, navy #001A41; black #000000 and gray #DBDBDB. Red and white gradient families. Telkomsel Batik Sans Bold/Regular for headline/supporting copy; Poppins Bold/Regular for subheading/body. Use contrast over imagery and avoid excessive bespoke glyphs (pp. 16–20).
+## Proposed web tokens
+Use tokens.json and styles.css as implementation source. Base spacing 4px, scale 4/8/12/16/24/32/48/64/96. Radius 8/12/20/999. Max content 1200px. Breakpoints 640 and 1024px; mobile-first. Body 16px, line-height 1.6; H1 36–64px, H2 28–40px, H3 22–24px. Use tabular numerals for KPI/table. Dark red for primary actions with white text; bright red for accents, not small white-on-red text. Semantic green, amber and blue are proposed extensions, not official brand colors. Verify WCAG AA contrast for actual pairs; visible focus, 44px target preferred, reduced motion support. Never use color alone to convey status.
