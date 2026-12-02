@@ -3,12 +3,13 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import express, { type NextFunction, type Request, type Response } from 'express'
 import { excludedFor, FolderError, listFolder, publicAgent, readFolderFile, resolveAgentFolders } from './folders.js'
-import { installAccess } from './access.js'
+import { AccessStore, installAccess } from './access.js'
 import { installTaskAttachments } from './task-attachments.js'
 import { installChat } from './chat.js'
 import { installProjects } from './projects.js'
 import { installPublicPreviews } from './public-preview.js'
 import { installPublications } from './publication.js'
+import { installReviews } from './review.js'
 import { redactActivity, redactCalendar, redactDashboard, redactLogs, redactMemory, redactOffice, redactTasks, redactUsage } from './privacy.js'
 import { installProfileLock, isHidden, type Privacy } from './profile-lock.js'
 import { API_VERSION } from './api-version.js'
@@ -27,6 +28,9 @@ app.disable('x-powered-by')
 // Deployed projects: <slug>.RUANG_PUBLIC_DOMAIN proxies to the project's preview port (off when unset).
 installPublications(app)
 installPublicPreviews(app)
+const accessStore = new AccessStore()
+// Curated review snapshots at /review/<slug>/: signed-in browsers only, and only while the access code is on.
+installReviews(app, accessStore)
 app.use('/api', (_request, response, next) => {
   response.set('Cache-Control', 'no-store')
   next()
@@ -36,7 +40,7 @@ const startedAt = new Date().toISOString()
 app.get('/api/health', (_request, response) => { response.json({ ok: true, apiVersion: API_VERSION, startedAt }) })
 
 // Optional access code (off by default): locks every other /api route until it is entered.
-installAccess(app)
+installAccess(app, accessStore)
 installProjects(app)
 // Optional profile lock (off by default): a PIN withholds the private data of chosen agents.
 const privacyOf = installProfileLock(app)

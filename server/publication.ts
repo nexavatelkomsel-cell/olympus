@@ -3,10 +3,11 @@ import { readFileSync, realpathSync } from 'node:fs'
 import { join, extname, sep } from 'node:path'
 
 const ASSET = new Set(['.html', '.css', '.js', '.mjs', '.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg', '.ico', '.woff', '.woff2', '.ttf', '.mp3', '.mp4', '.ogg', '.wav'])
+export const SANDBOX_HEADERS = { 'Content-Security-Policy': "sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline' https: http:; style-src 'unsafe-inline' https: http:; img-src data: https: http:; font-src data: https: http:; media-src https: http:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'self'", 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'Cache-Control': 'no-store' }
 export function installPublications(app: Express, root = process.env.RUANG_PUBLICATIONS_DIR || '/opt/ruang/publications') {
   // Explicit snapshots only; never mount workspaces. CSP opaque origin isolates project scripts from office cookies/APIs.
   app.use('/sites', (req, res) => {
-    res.set({ 'Content-Security-Policy': "sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline' https: http:; style-src 'unsafe-inline' https: http:; img-src data: https: http:; font-src data: https: http:; media-src https: http:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'self'", 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'Cache-Control': 'no-store' })
+    res.set(SANDBOX_HEADERS)
     try {
       if (!['GET', 'HEAD'].includes(req.method)) { res.sendStatus(405); return }
       const parts = decodeURIComponent(req.path).split('/').slice(1)

@@ -14,7 +14,9 @@ export const MIN_CODE_LENGTH = 12
 export const MAX_CODE_LENGTH = 128
 export const SESSION_MS = 12 * 60 * 60 * 1000
 export const REMEMBER_MS = 7 * 24 * 60 * 60 * 1000
-const COOKIE = 'ruang_session'
+export const COOKIE = 'ruang_session'
+/** The session token again, scoped to /review/ and SameSite=None so sandboxed (opaque-origin) review pages can load their own assets. */
+export const REVIEW_COOKIE = 'ruang_review'
 const FREE_ATTEMPTS = 5
 const MAX_WAIT_MS = 5 * 60 * 1000
 
@@ -127,6 +129,12 @@ export function tokenValid(file: AccessFile, token: string | undefined, now = Da
   return expected.length === actual.length && timingSafeEqual(expected, actual)
 }
 
+/** A valid session for routes outside /api: false while the access code is off or broken (fail closed). */
+export async function sessionValid(store: AccessStore, token: string | undefined): Promise<boolean> {
+  const state = await store.state()
+  return state.enabled && state.file !== undefined && tokenValid(state.file, token)
+}
+
 export interface ThrottleOptions { free?: number; maxWaitMs?: number; hardLimit?: number; hardWaitMs?: number }
 
 /**
@@ -158,6 +166,7 @@ export function cookieValue(request: Request, name: string): string | undefined 
 function setSession(request: Request, response: Response, token: string | undefined, remember = false): void {
   const attributes = ['Path=/', 'HttpOnly', 'SameSite=Strict', ...(request.secure ? ['Secure'] : [])]
   response.append('Set-Cookie', token ? `${COOKIE}=${token}; ${[...attributes, ...(remember ? [`Max-Age=${REMEMBER_MS / 1000}`] : [])].join('; ')}` : `${COOKIE}=; ${[...attributes, 'Max-Age=0'].join('; ')}`)
+  if (!token) response.append('Set-Cookie', `${REVIEW_COOKIE}=; Path=/review/; HttpOnly; Secure; SameSite=None; Max-Age=0`)
 }
 
 export interface AccessStatus { enabled: boolean; unlocked: boolean; since?: string; minLength: number; rememberDays: number }
