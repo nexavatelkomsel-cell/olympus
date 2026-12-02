@@ -19,7 +19,8 @@ The user supplied the INTERNAL "IndiHome by Telkomsel Brand Guideline 2023", Jun
 - IndiHome use cases: apply the full supplied guideline wherever relevant.
 - Telkomsel or OCTA use cases: adapt only applicable shared elements (palette, typography, tone of voice); do NOT automatically copy IndiHome logo, product identity, portal treatment or product-specific templates. Product-specific approved requirements/assets take precedence.
 - Unrelated brands: do not impose this guideline.
-- Do not invent official logos, fonts, brand assets or claims of full compliance. If official assets are missing, label placeholders/limitations and request them when needed. Never redraw a logo and present it as official.
+- Do not invent official logos, fonts, brand assets or claims of full compliance. When official logos are missing and a polished concept is requested, use a clean original dummy logo/wordmark; no dashed boxes or literal [LOGO RESMI] labels in the artwork. State that it is a dummy concept subtly in the review notes, never imply official approval. Never redraw a logo and present it as official.
+- Design QA must inspect rendered screenshots, not just file existence/HTTP 200. Check visual hierarchy, contrast, whitespace, clipping and overlap at desktop/mobile sizes and each KV aspect ratio. Separate product prototype, KV gallery and internal review notes; do not dump all artifacts into one page. Recompose when layout is weak rather than merely recoloring.
 - Keep the internal PDF, extracted content, stakeholder notes and private research out of public sites and public git repositories.
 
 ## Verified reference rules (PDF page numbers)
