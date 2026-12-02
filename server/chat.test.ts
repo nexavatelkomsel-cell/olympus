@@ -147,6 +147,8 @@ test('injects board preservation, PM ownership and approval rules', () => {
   expect(groupPolicy('hephaestus', 'toko', '/w/toko', [])).toContain('needs explicit human approval first')
   expect(groupPolicy('athena', 'toko', '/w/toko', [])).toContain('time-boxed to about 10 minutes')
   expect(chatPolicy('hephaestus')).toContain('/opt/ruang/vps/config')
+  expect(chatPolicy('perseus')).toContain('olympus.mopd.io/review/<board slug>')
+  expect(chatPolicy('perseus')).toContain('original .md download')
 })
 
 test('rotates a long DM session and carries recent bubbles into the fresh one', async () => {
