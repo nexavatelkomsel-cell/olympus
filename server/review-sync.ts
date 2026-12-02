@@ -51,9 +51,10 @@ export function syncReview(workspace: string, reviewRoot: string, slug: string) 
   rmSync(join(target, 'design'), { recursive: true, force: true })
   if (hasDesign) {
     cpSync(design, join(target, 'design'), { recursive: true, filter: src => { const name = src.split(/[\\/]/).at(-1) || ''; return !name.startsWith('.') && (src === design || !extname(name) || ASSET.test(name)) } })
+    if (existsSync(join(design, 'kv.html'))) links.unshift('design/kv.html')
     links.unshift('design/')
   }
-  const label = (link: string) => link === 'design/' ? 'Mockup (klik untuk mencoba)' : link.endsWith('.md') ? `Download ${link}` : `Baca ${link.replace('.html', '')}`
+  const label = (link: string) => link === 'design/' ? 'Mockup (klik untuk mencoba)' : link === 'design/kv.html' ? 'Key Visual (1:1, 4:5, 9:16, 16:9)' : link.endsWith('.md') ? `Download ${link}` : `Baca ${link.replace('.html', '')}`
   writeFileSync(join(target, 'index.html'), page(`Review ${slug}`, `<h1>Review ${esc(slug)}</h1><ul>${links.map(link => `<li><a href="${link}">${label(link)}</a></li>`).join('')}</ul>`))
   return links
 }

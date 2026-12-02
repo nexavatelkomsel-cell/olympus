@@ -15,9 +15,9 @@ test('renders markdown safely', () => {
 test('syncs docs and curated design into the review folder', () => {
   const root = mkdtempSync(join(tmpdir(), 'review-sync-')); const ws = join(root, 'ws'); const reviews = join(root, 'reviews')
   mkdirSync(join(ws, 'design', 'assets'), { recursive: true })
-  writeFileSync(join(ws, 'PRD.md'), '# PRD'); writeFileSync(join(ws, 'design', 'index.html'), '<h1>m</h1>')
+  writeFileSync(join(ws, 'PRD.md'), '# PRD'); writeFileSync(join(ws, 'design', 'index.html'), '<h1>m</h1>'); writeFileSync(join(ws, 'design', 'kv.html'), 'kv')
   writeFileSync(join(ws, 'design', 'assets', 'app.js'), ''); writeFileSync(join(ws, 'design', 'check.py'), ''); writeFileSync(join(ws, 'design', '.env'), 'x')
-  expect(syncReview(ws, reviews, 'p')).toEqual(['design/', 'PRD.html', 'PRD.md'])
+  expect(syncReview(ws, reviews, 'p')).toEqual(['design/', 'design/kv.html', 'PRD.html', 'PRD.md'])
   const out = join(reviews, 'p')
   expect(readFileSync(join(out, 'PRD.html'), 'utf8')).toContain('<h1>PRD</h1>')
   expect(existsSync(join(out, 'design', 'assets', 'app.js'))).toBe(true)
