@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { orderedStatuses } from './format.ts'
 import { mergeRefresh } from './request-state.ts'
-import { navigation, pageFromHash, pageSlug } from './routes.ts'
+import { menu, navigation, pageFromHash, pageSlug } from './routes.ts'
 
 describe('hash routing', () => {
   it('round-trips every page and falls back to the Office home', () => {
@@ -13,6 +13,11 @@ describe('hash routing', () => {
     expect(navigation).toContain('Logs')
     expect(pageFromHash('#/knowledge')).toBe('Memory')
     expect(pageFromHash('#/folders/coder')).toBe('Folders')
+  })
+
+  it('temporarily hides some pages from the menu while keeping their routes', () => {
+    expect(menu).toEqual(['Office', 'Agents', 'Chat', 'Memory', 'Settings'])
+    expect(pageFromHash('#/calendar')).toBe('Calendar')
   })
 })
 
