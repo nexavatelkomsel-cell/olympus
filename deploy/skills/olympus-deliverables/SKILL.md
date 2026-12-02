@@ -11,7 +11,8 @@ description: "Use when planning or producing Olympus deliverables: BRD, PRD, HTM
 - Presentations: HTML slide deck, not a long scrolling landing page; working Previous/Next buttons, left/right keyboard navigation, slide count and fullscreen. Responsive readable layout. Verify first/last slide boundaries and navigation.
 - Mockups: browser-viewable HTML with requested interactions. KV: requested aspect ratios with browser-viewable SVG/images and downloadable originals.
 - Provide actual review links, not container paths alone. Private artifacts use Olympus authenticated /review/<slug>/ snapshots. Never publish internal files via public /sites without explicit approval. Coordinate snapshot publication with DevOps; verify links before reporting. Do not claim the protected snapshot updates automatically.
-- Preserve the human approval gates. Preparing previews is not approval of the proposed product or campaign.
+- BEFORE asking for human approval, prepare the private review snapshot and verify its authenticated URL, assets, content and downloads. Give that usable URL in the approval request. localhost URLs and container paths are not human-accessible previews. Private review preparation is part of drafting, NOT production deployment or public publication, so do not block it behind product approval. If review preparation fails, report the blocker instead of asking for blind approval.
+- Preserve human approval gates for implementation, production deployment and public publication. Preparing or viewing a private preview is not approval of the proposed product or campaign.
 
 ## Brand applicability
 The user supplied the INTERNAL "IndiHome by Telkomsel Brand Guideline 2023", June 2023 (62 pages). Reference PDF and extracted text: /opt/data/brand-guidelines/indihome-2023/ . Read the relevant pages before branded work.
