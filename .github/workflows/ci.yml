@@ -29,19 +29,4 @@ jobs:
           "$RUNNER_TEMP/mc/bin/ruang" --version
           bash -n install.sh
 
-  deploy:
-    needs: check
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    concurrency: deploy-vps
-    steps:
-      - uses: actions/checkout@v4
-      - name: Deploy to VPS
-        env:
-          DEPLOY_KEY: ${{ secrets.VPS_DEPLOY_KEY }}
-        run: |
-          install -m 700 -d ~/.ssh
-          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
-          echo '187.77.119.39 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJYw61yXb/e1iWqgI6zDjbmUuM1CpczQo2p2PphFcx4t' > ~/.ssh/known_hosts
-          # The key is restricted to a forced command on the VPS: it can only run deploy/vps-deploy.sh.
-          git archive --format=tar HEAD | ssh -i ~/.ssh/deploy -o StrictHostKeyChecking=yes root@187.77.119.39
+# ponytail: no auto-deploy; Olympus deploys manually on VPS (/srv/virtual-office-mopd: sudo -n docker compose up -d --build).
