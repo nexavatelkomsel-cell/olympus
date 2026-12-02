@@ -96,6 +96,25 @@ describe('review previews', () => {
     expect((await get('/review/demo/bundle.zip', session)).headers.get('content-disposition')).toMatch(/^attachment/)
   })
 
+  it('lets the sandboxed page download, and offers any allowed asset as a download on ?download=1', async () => {
+    const session = await login()
+    expect((await get('/review/demo/', session)).headers.get('content-security-policy')).toMatch(/^sandbox allow-scripts allow-downloads;/)
+    const inline = await get('/review/demo/img/logo.svg', session)
+    expect(inline.headers.get('content-disposition')).toBeNull()
+    const svg = await get('/review/demo/img/logo.svg?download=1', session)
+    expect(svg.status).toBe(200)
+    expect(svg.headers.get('content-disposition')).toMatch(/^attachment; filename="logo.svg"/)
+    expect(svg.headers.get('content-security-policy')).toContain('sandbox allow-scripts allow-downloads')
+    expect(await svg.text()).toContain('<svg')
+    for (const path of ['demo/source.ts?download=1', 'demo/.env?download=1', 'demo/escape/secret.html?download=1']) {
+      const response = await get(`/review/${path}`, session)
+      expect(response.status, path).toBe(404)
+      expect(await response.text()).not.toMatch(/SECRET/)
+    }
+    await store.set('another-long-code')
+    expect((await get('/review/demo/img/logo.svg?download=1', session)).status).toBe(302)
+  })
+
   it('rejects hidden files, other file types, traversal and symlinks out of the snapshot', async () => {
     const session = await login()
     for (const path of ['demo/.env', 'demo/source.ts', 'demo/%2e%2e%2fdemo%2findex.html','demo/..%2f..%2fworkspace/secret.html', 'demo/escape/secret.html', 'linked/secret.html', 'Demo/', 'missing/']) {
