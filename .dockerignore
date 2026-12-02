@@ -1,0 +1,13 @@
+.git
+data
+access-code.txt
+node_modules
+dist
+build
+coverage
+.env
+.env.*
+*.key
+*.pem
+*.log
+*.tgz

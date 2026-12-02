@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Selamat Ulang Tahun</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;font-family:system-ui,sans-serif;background:linear-gradient(#ffe0ec,#fff6c9);color:#3d1a2b;overflow-x:hidden}
+main{padding:1.5rem;max-width:32rem}
+h1{font-size:clamp(1.8rem,8vw,3rem);margin:.5rem 0}
+#cake{font-size:5rem}
+p{font-size:1.15rem;line-height:1.5}
+button{font:inherit;font-weight:700;font-size:1.1rem;padding:.8rem 1.6rem;border:0;border-radius:2rem;background:#c2185b;color:#fff;cursor:pointer}
+button:focus-visible{outline:3px solid #3d1a2b;outline-offset:3px}
+i{position:fixed;top:-1rem;width:10px;height:14px;animation:f 2.5s linear forwards;pointer-events:none}
+@keyframes f{to{transform:translateY(110vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){i{display:none}}
+</style></head><body><main>
+<div id="cake" aria-hidden="true">🎂</div>
+<h1>Selamat Ulang Tahun, <span id="n">Sahabat</span>!</h1>
+<p>Semoga hari ini penuh tawa, sehat selalu, dan semua impianmu satu per satu terwujud.</p>
+<button id="b" aria-label="Tiup lilin dan rayakan">Tiup Lilin</button>
+</main>
+<script>
+n.textContent=new URLSearchParams(location.search).get('nama')||n.textContent;
+b.onclick=()=>{cake.textContent='🎉';
+for(let k=0;k<60;k++){const e=document.createElement('i');
+e.style.cssText=`left:${Math.random()*100}vw;background:hsl(${Math.random()*360},90%,60%);animation-delay:${Math.random()*.8}s`;
+document.body.append(e);setTimeout(()=>e.remove(),3500)}}
+</script></body></html>

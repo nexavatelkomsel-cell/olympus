@@ -1,0 +1,32 @@
+name: virtual-office-mopd
+# ponytail: second instance on Hermes mopd.io; the nexava instance (/srv/virtual-office) stays untouched.
+# No project preview ports or *.mopd.io catch-all yet; add RUANG_PUBLIC_DOMAIN + HostRegexp router when projects need public subdomains.
+services:
+  virtual-office:
+    build: .
+    image: virtual-office-mopd:local
+    container_name: virtual-office-mopd
+    init: true
+    environment:
+      - TIRITH_BIN=/opt/data/bin/tirith  # ponytail: profiles have own HERMES_HOME; tirith only in root bin
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3002:3001"
+    volumes:
+      - /docker/hermes-mopd/data:/opt/data
+      - ./data/ruang:/opt/ruang
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=virtual-office-mopd_default
+      - traefik.http.routers.virtual-office-mopd.rule=Host(`olympus.mopd.io`)
+      - traefik.http.routers.virtual-office-mopd.entrypoints=websecure
+      - traefik.http.routers.virtual-office-mopd.tls.certresolver=letsencrypt
+      - traefik.http.services.virtual-office-mopd.loadbalancer.server.port=3001
+      - traefik.http.middlewares.virtual-office-mopd-compress.compress=true
+      - traefik.http.routers.virtual-office-mopd.middlewares=virtual-office-mopd-compress
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
